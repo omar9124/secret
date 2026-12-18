@@ -1,15 +1,19 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" class="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>لوحة المراجعة المكثفة | 18 ديسمبر - 1 يناير</title>
-    
-    <!-- خط Cairo من Google Fonts -->
+    <title>لوحة المراجعة المكثفة | 19 ديسمبر - 1 يناير</title>
+
+    <!-- خط Cairo -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap Icons للوضع الليلي والنهاري -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -17,982 +21,580 @@
             darkMode: 'class',
             theme: {
                 extend: {
-                    fontFamily: {
-                        cairo: ['Cairo', 'sans-serif'],
-                    },
-                    colors: {
-                        math: '#3b82f6',
-                        science: '#10b981',
-                        arabic: '#f59e0b',
-                        english: '#8b5cf6',
-                        philosophy: '#ec4899',
-                        review: '#06b6d4',
-                        homework: '#64748b'
-                    }
+                    fontFamily: { cairo: ['Cairo', 'sans-serif'] }
                 }
             }
         }
     </script>
 
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-
     <style>
-        body {
-            font-family: 'Cairo', sans-serif;
-            transition: background-color 0.3s ease, color 0.3s ease;
-        }
-        /* تأثيرات Glassmorphism */
-        .glass-card {
-            background: rgba(255, 255, 255, 0.82);
+        body { font-family: 'Cairo', sans-serif; transition: background-color 0.25s, color 0.25s; }
+        .glass {
+            background: rgba(255, 255, 255, 0.85);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.5);
+            border: 1px solid rgba(226, 232, 240, 0.8);
         }
-        .dark .glass-card {
-            background: rgba(30, 41, 59, 0.78);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+        .dark .glass {
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(51, 65, 85, 0.6);
         }
-        /* إخفاء شريط التمرير مع إبقاء الوظيفة */
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
-        /* حركة ناعمة للتحديد */
-        .task-checkbox:checked + div .task-title {
-            text-decoration: line-through;
-            opacity: 0.6;
-        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .task-cb:checked + .cb-box { background-color: #10b981; border-color: #10b981; }
+        .task-cb:checked ~ .task-content .task-title { text-decoration: line-through; opacity: 0.6; }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen pb-16">
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen pb-14">
 
     <!-- خلفية تزيينية ناعمة -->
     <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
-        <div class="absolute -top-40 -right-40 w-96 h-96 bg-blue-500/10 dark:bg-blue-500/10 rounded-full blur-3xl"></div>
-        <div class="absolute top-1/3 -left-40 w-96 h-96 bg-purple-500/10 dark:bg-purple-500/10 rounded-full blur-3xl"></div>
-        <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-emerald-500/10 dark:bg-emerald-500/10 rounded-full blur-3xl"></div>
+        <div class="absolute -top-32 -right-32 w-80 h-80 bg-blue-500/10 rounded-full blur-3xl"></div>
+        <div class="absolute top-1/3 -left-32 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 right-1/3 w-80 h-80 bg-purple-500/10 rounded-full blur-3xl"></div>
     </div>
 
-    <!-- الشريط العلوي (Navbar) -->
-    <header class="sticky top-0 z-40 glass-card border-b border-slate-200/80 dark:border-slate-800/80 shadow-sm">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+    <!-- الشريط العلوي -->
+    <header class="sticky top-0 z-40 glass shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
             <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white flex items-center justify-center shadow-lg shadow-blue-500/30">
-                    <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-blue-600 text-white flex items-center justify-center shadow-md">
+                    <i class="bi bi-mortarboard-fill text-xl"></i>
                 </div>
                 <div>
-                    <h1 class="text-lg sm:text-xl font-extrabold tracking-tight leading-none">معسكر المراجعة المكثف</h1>
-                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">الجمعة 18 ديسمبر 2026 ← الجمعة 1 يناير 2027</p>
+                    <h1 class="text-base sm:text-lg font-extrabold leading-none">معسكر المراجعة المكثف</h1>
+                    <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-1">السبت 19 ديسمبر 2026 ← الجمعة 1 يناير 2027 (14 يوماً)</p>
                 </div>
             </div>
 
-            <div class="flex items-center gap-2 sm:gap-3">
-                <!-- زر المؤقت السريع -->
-                <button id="toggleTimerBtn" class="flex items-center gap-2 px-3 py-2 rounded-xl bg-indigo-50 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition text-sm font-bold">
-                    <i data-lucide="timer" class="w-4 h-4"></i>
-                    <span class="hidden sm:inline" id="navTimerDisplay">مؤقت المذاكرة</span>
+            <div class="flex items-center gap-2">
+                <button id="toggleTimerBtn" class="flex items-center gap-2 px-3 py-2 rounded-xl bg-indigo-50 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition text-xs sm:text-sm font-bold">
+                    <i class="bi bi-stopwatch"></i>
+                    <span class="hidden sm:inline" id="navTimerLabel">مؤقت المذاكرة</span>
                 </button>
-
-                <!-- زر الوضع الليلي/النهاري -->
-                <button id="themeToggle" aria-label="تبديل المظهر" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-amber-400 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
-                    <i data-lucide="moon" class="w-5 h-5 block dark:hidden"></i>
-                    <i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
+                <button id="themeToggle" aria-label="تبديل المظهر" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-amber-400 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center justify-center transition">
+                    <i class="bi bi-moon-stars-fill dark:hidden"></i>
+                    <i class="bi bi-sun-fill hidden dark:inline"></i>
                 </button>
-
-                <!-- زر إعادة تعيين التقدم -->
-                <button id="resetProgressBtn" aria-label="إعادة تعيين التقدم" class="p-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-900/60 transition" title="إعادة تعيين التقدم">
-                    <i data-lucide="rotate-ccw" class="w-5 h-5"></i>
+                <button id="resetProgressBtn" aria-label="إعادة تعيين التقدم" class="w-10 h-10 rounded-xl bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-900/60 flex items-center justify-center transition" title="إعادة تعيين التقدم">
+                    <i class="bi bi-arrow-counterclockwise text-lg"></i>
                 </button>
             </div>
         </div>
     </header>
 
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-6">
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 space-y-6">
 
-        <!-- القسم الأول: التقدم الكلي والعداد التنازلي -->
-        <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <!-- شريط التقدم الكلي -->
-            <div class="lg:col-span-2 glass-card rounded-2xl p-6 shadow-sm flex flex-col justify-between">
-                <div class="flex flex-wrap items-start justify-between gap-4 mb-4">
+        <!-- التقدم الكلي + العداد التنازلي -->
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            <div class="lg:col-span-2 glass rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col justify-between">
+                <div class="flex items-start justify-between gap-4 mb-4">
                     <div>
-                        <h2 class="text-lg font-bold flex items-center gap-2">
-                            <i data-lucide="trending-up" class="w-5 h-5 text-blue-500"></i>
-                            نسبة الإنجاز الكلية للجدول
+                        <h2 class="text-base sm:text-lg font-bold flex items-center gap-2">
+                            <i class="bi bi-graph-up-arrow text-indigo-500"></i>
+                            نسبة الإنجاز الكلية للخطة
                         </h2>
-                        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1" id="overallStatsText">تم إنجاز 0 من أصل 0 مهمة</p>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1" id="overallStatsText">تم إنجاز 0 من أصل 0 مهمة</p>
                     </div>
-                    <div class="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-l from-blue-600 to-indigo-500 dark:from-blue-400 dark:to-indigo-400" id="overallPercent">0%</div>
-                </div>
-                
-                <div class="w-full h-4 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden p-0.5">
-                    <div id="overallProgressBar" class="h-full bg-gradient-to-l from-blue-600 via-indigo-500 to-purple-500 rounded-full transition-all duration-500 ease-out" style="width: 0%"></div>
+                    <div class="text-3xl font-extrabold text-indigo-600 dark:text-indigo-400" id="overallPercent">0%</div>
                 </div>
 
-                <div class="mt-4 flex flex-wrap gap-3 text-xs font-semibold text-slate-600 dark:text-slate-300">
-                    <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/80 flex items-center gap-1.5">
-                        <i data-lucide="clock" class="w-3.5 h-3.5 text-blue-500"></i> 7 ساعات يومياً (105 ساعات إجمالاً)
-                    </span>
-                    <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/80 flex items-center gap-1.5">
-                        <i data-lucide="calendar-days" class="w-3.5 h-3.5 text-emerald-500"></i> 15 يوماً متواصلاً
-                    </span>
-                    <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/80 flex items-center gap-1.5">
-                        <i data-lucide="book-open" class="w-3.5 h-3.5 text-amber-500"></i> 5 مواد + مراجعة + واجبات
-                    </span>
+                <div class="w-full h-3.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                    <div id="overallProgressBar" class="h-full bg-gradient-to-l from-indigo-600 to-emerald-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+
+                <div class="mt-4 flex flex-wrap gap-2 text-xs font-semibold text-slate-600 dark:text-slate-300">
+                    <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/80"><i class="bi bi-clock text-blue-500 ml-1"></i>6 ساعات يومياً (84 ساعة إجمالاً)</span>
+                    <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/80"><i class="bi bi-calendar-check text-emerald-500 ml-1"></i>14 يوماً متواصلاً</span>
+                    <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/80"><i class="bi bi-book text-amber-500 ml-1"></i>4 مواد + مراجعة + واجبات</span>
                 </div>
             </div>
 
-            <!-- العداد التنازلي حتى 1 يناير 2027 -->
-            <div class="glass-card rounded-2xl p-6 shadow-sm bg-gradient-to-br from-indigo-600/5 to-purple-600/5 dark:from-indigo-500/10 dark:to-purple-500/10 flex flex-col justify-between">
+            <div class="glass rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col justify-between">
                 <div class="flex items-center justify-between mb-3">
-                    <h2 class="text-base font-bold flex items-center gap-2">
-                        <i data-lucide="hourglass" class="w-5 h-5 text-indigo-500"></i>
-                        العد التنازلي للهدف (1 يناير 2027)
+                    <h2 class="text-sm sm:text-base font-bold flex items-center gap-2">
+                        <i class="bi bi-hourglass-split text-indigo-500"></i>
+                        العد التنازلي (1 يناير 2027)
                     </h2>
                     <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
                 </div>
-
-                <div class="grid grid-cols-4 gap-2 text-center my-2" id="countdownGrid">
-                    <div class="bg-white/80 dark:bg-slate-900/70 rounded-xl p-2.5 shadow-sm border border-slate-100 dark:border-slate-800">
-                        <div class="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400" id="cdDays">00</div>
+                <div class="grid grid-cols-4 gap-2 text-center">
+                    <div class="bg-slate-100/90 dark:bg-slate-900/80 rounded-xl p-2.5">
+                        <div class="text-xl sm:text-2xl font-extrabold text-indigo-600 dark:text-indigo-400" id="cdDays">00</div>
                         <div class="text-[11px] font-semibold text-slate-500">يوم</div>
                     </div>
-                    <div class="bg-white/80 dark:bg-slate-900/70 rounded-xl p-2.5 shadow-sm border border-slate-100 dark:border-slate-800">
-                        <div class="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400" id="cdHours">00</div>
+                    <div class="bg-slate-100/90 dark:bg-slate-900/80 rounded-xl p-2.5">
+                        <div class="text-xl sm:text-2xl font-extrabold text-indigo-600 dark:text-indigo-400" id="cdHours">00</div>
                         <div class="text-[11px] font-semibold text-slate-500">ساعة</div>
                     </div>
-                    <div class="bg-white/80 dark:bg-slate-900/70 rounded-xl p-2.5 shadow-sm border border-slate-100 dark:border-slate-800">
-                        <div class="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400" id="cdMinutes">00</div>
+                    <div class="bg-slate-100/90 dark:bg-slate-900/80 rounded-xl p-2.5">
+                        <div class="text-xl sm:text-2xl font-extrabold text-indigo-600 dark:text-indigo-400" id="cdMinutes">00</div>
                         <div class="text-[11px] font-semibold text-slate-500">دقيقة</div>
                     </div>
-                    <div class="bg-white/80 dark:bg-slate-900/70 rounded-xl p-2.5 shadow-sm border border-slate-100 dark:border-slate-800">
-                        <div class="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400" id="cdSeconds">00</div>
+                    <div class="bg-slate-100/90 dark:bg-slate-900/80 rounded-xl p-2.5">
+                        <div class="text-xl sm:text-2xl font-extrabold text-indigo-600 dark:text-indigo-400" id="cdSeconds">00</div>
                         <div class="text-[11px] font-semibold text-slate-500">ثانية</div>
                     </div>
                 </div>
-                <p class="text-xs text-center text-slate-500 dark:text-slate-400 mt-2">كل ساعة مذاكرة اليوم تقربك خطوة من التفوق 💪</p>
+                <p class="text-xs text-center text-slate-500 dark:text-slate-400 mt-3">تركيز اليوم هو نجاحك يوم الامتحان</p>
             </div>
         </section>
 
-        <!-- القسم الثاني: لوحة إحصائيات المواد (Overview Cards) -->
-        <section>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4" id="subjectStatsGrid">
-                <!-- تُولد ديناميكياً عبر JavaScript -->
-            </div>
-        </section>
+        <!-- بطاقات إحصائيات المواد -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="subjectStatsGrid"></section>
 
-        <!-- القسم الثالث: مؤقت المذاكرة (Pomodoro / Focus Timer) قابل للطي -->
-        <section id="timerPanel" class="hidden glass-card rounded-2xl p-6 shadow-md border-indigo-200 dark:border-indigo-900/60">
-            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
-                <div class="flex items-center gap-4">
-                    <div class="w-16 h-16 rounded-2xl bg-indigo-100 dark:bg-indigo-900/50 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
-                        <i data-lucide="brain-circuit" class="w-8 h-8"></i>
-                    </div>
-                    <div>
-                        <h3 class="text-lg font-bold">مؤقت التركيز والمذاكرة</h3>
-                        <p class="text-sm text-slate-500 dark:text-slate-400">اختر المدة المناسبة للحصة الدراسية مع تنبيه صوتي تلقائي.</p>
-                        <div class="flex flex-wrap gap-2 mt-2">
-                            <button onclick="setTimerPreset(60)" class="preset-btn px-3 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white hover:opacity-90 transition">ساعة (60 د)</button>
-                            <button onclick="setTimerPreset(25)" class="preset-btn px-3 py-1 rounded-lg text-xs font-bold bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 transition">بومودورو (25 د)</button>
-                            <button onclick="setTimerPreset(5)" class="preset-btn px-3 py-1 rounded-lg text-xs font-bold bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 transition">استراحة (5 د)</button>
-                        </div>
+        <!-- مؤقت المذاكرة القابل للطي -->
+        <section id="timerPanel" class="hidden glass rounded-2xl p-5 sm:p-6 shadow-md border border-indigo-200 dark:border-indigo-900/60">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-5">
+                <div class="text-center md:text-right">
+                    <h3 class="text-lg font-bold flex items-center justify-center md:justify-start gap-2">
+                        <i class="bi bi-stopwatch-fill text-indigo-500"></i> مؤقت التركيز والمذاكرة
+                    </h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">تنبيه صوتي تلقائي عند انتهاء الوقت</p>
+                    <div class="flex flex-wrap justify-center md:justify-start gap-2 mt-3">
+                        <button onclick="setTimerPreset(60)" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white hover:opacity-90 transition">تركيز عميق (60 د)</button>
+                        <button onclick="setTimerPreset(25)" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 transition">بومودورو (25 د)</button>
+                        <button onclick="setTimerPreset(5)" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 transition">استراحة (5 د)</button>
                     </div>
                 </div>
-
-                <div class="flex flex-col sm:flex-row items-center gap-5">
-                    <div class="text-5xl font-extrabold font-mono tracking-wider text-indigo-600 dark:text-indigo-400 bg-white dark:bg-slate-900 px-6 py-3 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-inner" id="timerDisplay">60:00</div>
-                    
+                <div class="flex flex-col sm:flex-row items-center gap-4">
+                    <div id="timerDisplay" class="text-4xl sm:text-5xl font-extrabold font-mono tracking-wider text-indigo-600 dark:text-indigo-400 bg-white dark:bg-slate-900 px-6 py-3 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-inner">60:00</div>
                     <div class="flex items-center gap-2">
-                        <button id="timerStartBtn" class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold flex items-center gap-2 shadow-lg shadow-emerald-500/20 transition">
-                            <i data-lucide="play" class="w-4 h-4"></i> بدء
-                        </button>
-                        <button id="timerPauseBtn" class="hidden px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold flex items-center gap-2 shadow-lg shadow-amber-500/20 transition">
-                            <i data-lucide="pause" class="w-4 h-4"></i> إيقاف
-                        </button>
-                        <button id="timerResetBtn" class="p-3 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition" title="إعادة تعيين">
-                            <i data-lucide="rotate-ccw" class="w-5 h-5"></i>
-                        </button>
+                        <button id="timerStartBtn" class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm flex items-center gap-1.5 transition"><i class="bi bi-play-fill text-lg"></i>بدء</button>
+                        <button id="timerPauseBtn" class="hidden px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm flex items-center gap-1.5 transition"><i class="bi bi-pause-fill text-lg"></i>إيقاف</button>
+                        <button id="timerResetBtn" class="w-11 h-11 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 flex items-center justify-center transition" title="إعادة تعيين"><i class="bi bi-arrow-clockwise text-lg"></i></button>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- القسم الرابع: أزرار التنقل بين الأيام والفلاتر -->
-        <section class="glass-card rounded-2xl p-4 shadow-sm space-y-4">
-            <!-- شريط الأيام القابل للتمرير -->
-            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="dayNavContainer">
-                <!-- تُولد أزرار الأيام ديناميكياً -->
-            </div>
+        <!-- شريط التنقل بين الأيام والفلاتر -->
+        <section class="glass rounded-2xl p-4 shadow-sm space-y-4">
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="dayNavContainer"></div>
 
-            <!-- شريط الفلاتر (المادة + الحالة) -->
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-slate-200/70 dark:border-slate-800/70">
                 <div class="flex flex-wrap items-center gap-2" id="subjectFilters">
-                    <span class="text-xs font-bold text-slate-500 ml-1">المادة:</span>
-                    <button data-subject="all" class="filter-subject active px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white dark:bg-white dark:text-slate-900 transition">الكل</button>
-                    <button data-subject="math" class="filter-subject px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-50 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300 hover:bg-blue-100 transition">الرياضيات</button>
-                    <button data-subject="science" class="filter-subject px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300 hover:bg-emerald-100 transition">العلوم</button>
-                    <button data-subject="arabic" class="filter-subject px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-50 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300 hover:bg-amber-100 transition">العربي</button>
-                    <button data-subject="english" class="filter-subject px-3 py-1.5 rounded-lg text-xs font-bold bg-purple-50 text-purple-700 dark:bg-purple-900/30 dark:text-purple-300 hover:bg-purple-100 transition">الإنجليزي</button>
-                    <button data-subject="philosophy" class="filter-subject px-3 py-1.5 rounded-lg text-xs font-bold bg-pink-50 text-pink-700 dark:bg-pink-900/30 dark:text-pink-300 hover:bg-pink-100 transition">الفلسفة</button>
-                    <button data-subject="review" class="filter-subject px-3 py-1.5 rounded-lg text-xs font-bold bg-cyan-50 text-cyan-700 dark:bg-cyan-900/30 dark:text-cyan-300 hover:bg-cyan-100 transition">المراجعة</button>
-                    <button data-subject="homework" class="filter-subject px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 hover:bg-slate-200 transition">الواجبات</button>
+                    <span class="text-xs font-bold text-slate-500 ml-1">تصفية:</span>
+                    <button data-subject="all" class="filter-sub px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white dark:bg-white dark:text-slate-900 ring-2 ring-indigo-500 ring-offset-2 dark:ring-offset-slate-900 transition">الكل</button>
+                    <button data-subject="math" class="filter-sub px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300 transition">رياضيات</button>
+                    <button data-subject="science" class="filter-sub px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300 transition">علوم</button>
+                    <button data-subject="arabic" class="filter-sub px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300 transition">عربي</button>
+                    <button data-subject="english" class="filter-sub px-3 py-1.5 rounded-lg text-xs font-bold bg-purple-100 text-purple-700 dark:bg-purple-900/40 dark:text-purple-300 transition">انجليزي</button>
+                    <button data-subject="review" class="filter-sub px-3 py-1.5 rounded-lg text-xs font-bold bg-cyan-100 text-cyan-700 dark:bg-cyan-900/40 dark:text-cyan-300 transition">مراجعة</button>
+                    <button data-subject="homework" class="filter-sub px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300 transition">واجبات</button>
                 </div>
 
-                <div class="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-900 p-1 rounded-xl self-start sm:self-auto">
-                    <button data-status="all" class="filter-status active px-3 py-1 rounded-lg text-xs font-bold bg-white dark:bg-slate-700 shadow-sm transition">الكل</button>
-                    <button data-status="pending" class="filter-status px-3 py-1 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">المتبقي</button>
-                    <button data-status="completed" class="filter-status px-3 py-1 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">المكتمل</button>
+                <div class="flex items-center gap-1 bg-slate-100 dark:bg-slate-900 p-1 rounded-xl self-start sm:self-auto">
+                    <button data-status="all" class="filter-st px-3 py-1 rounded-lg text-xs font-bold bg-white dark:bg-slate-700 shadow-sm transition">الكل</button>
+                    <button data-status="pending" class="filter-st px-3 py-1 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-400 transition">غير مكتمل</button>
+                    <button data-status="completed" class="filter-st px-3 py-1 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-400 transition">مكتمل</button>
                 </div>
             </div>
         </section>
 
-        <!-- القسم الخامس: عرض الجدول اليومي -->
-        <section id="daysScheduleContainer" class="space-y-6">
-            <!-- تُولد بطاقات الأيام والمهام ديناميكياً عبر JavaScript -->
-        </section>
+        <!-- بطاقات الأيام -->
+        <section id="daysScheduleContainer" class="space-y-4"></section>
 
     </main>
 
-    <!-- نافذة التأكيد المخصصة لإعادة التعيين (Custom Modal) -->
+    <!-- نافذة تأكيد إعادة التعيين -->
     <div id="resetModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
         <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-800">
             <div class="w-12 h-12 rounded-full bg-rose-100 dark:bg-rose-900/40 text-rose-600 dark:text-rose-400 flex items-center justify-center mb-4">
-                <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+                <i class="bi bi-exclamation-triangle-fill text-xl"></i>
             </div>
-            <h3 class="text-xl font-bold mb-2">إعادة تعيين التقدم؟</h3>
-            <p class="text-sm text-slate-600 dark:text-slate-400 mb-6 leading-relaxed">
-                هل أنت متأكد من رغبتك في مسح جميع المهام المكتملة والملاحظات اليومية؟ لا يمكن التراجع عن هذه الخطوة.
-            </p>
-            <div class="flex items-center justify-end gap-3">
-                <button id="cancelResetBtn" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">إلغاء</button>
-                <button id="confirmResetBtn" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-rose-600 hover:bg-rose-700 text-white transition">نعم، امسح التقدم</button>
+            <h3 class="text-lg font-bold mb-2">إعادة تعيين التقدم؟</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mb-6">هل أنت متأكد من مسح جميع المهام المكتملة والملاحظات اليومية؟ لا يمكن التراجع عن هذا الإجراء.</p>
+            <div class="flex items-center justify-end gap-2">
+                <button id="cancelResetBtn" class="px-4 py-2 rounded-xl text-sm font-bold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">إلغاء</button>
+                <button id="confirmResetBtn" class="px-4 py-2 rounded-xl text-sm font-bold bg-rose-600 hover:bg-rose-700 text-white transition">نعم، امسح الكل</button>
             </div>
         </div>
     </div>
 
-    <!-- رسالة إشعار (Toast Notification) -->
-    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-bold shadow-xl flex items-center gap-2 transition-all">
-        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 dark:text-emerald-600"></i>
-        <span id="toastMessage">تم الحفظ بنجاح</span>
+    <!-- إشعار Toast -->
+    <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-bold shadow-xl flex items-center gap-2">
+        <i class="bi bi-check-circle-fill text-emerald-400 dark:text-emerald-600"></i>
+        <span id="toastMsg">تم</span>
     </div>
 
     <script>
-        /**
-         * إعدادات المواد والألوان والمستهدفات الكلية
-         */
+        /* تعريف المواد والألوان والمستهدفات (بدون تقييمات أسبوعية وبدون فلسفة) */
         const SUBJECTS = {
             math: {
-                id: 'math',
-                name: 'الرياضيات',
-                icon: 'calculator',
-                badgeBg: 'bg-blue-100 dark:bg-blue-900/40',
-                badgeText: 'text-blue-700 dark:text-blue-300',
-                barColor: 'bg-blue-500',
-                borderColor: 'border-r-blue-500',
-                targets: { exam: 25, eval: 15 },
-                targetLabels: { exam: 'امتحان', eval: 'تقييم أسبوعي' }
+                name: 'رياضيات', icon: 'bi-calculator',
+                badge: 'bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300',
+                bar: 'bg-blue-500', border: 'border-r-blue-500',
+                targets: { exam: 25 }, labels: { exam: 'امتحان' }
             },
             science: {
-                id: 'science',
-                name: 'العلوم',
-                icon: 'flask-conical',
-                badgeBg: 'bg-emerald-100 dark:bg-emerald-900/40',
-                badgeText: 'text-emerald-700 dark:text-emerald-300',
-                barColor: 'bg-emerald-500',
-                borderColor: 'border-r-emerald-500',
-                targets: { gov: 24, eval: 13, bank: 70 },
-                targetLabels: { gov: 'محافظة', eval: 'تقييم أسبوعي', bank: 'صفحة بنك' }
+                name: 'علوم متكاملة', icon: 'bi-flask',
+                badge: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300',
+                bar: 'bg-emerald-500', border: 'border-r-emerald-500',
+                targets: { gov: 24, bank: 70 }, labels: { gov: 'محافظة', bank: 'صفحة بنك' }
             },
             arabic: {
-                id: 'arabic',
-                name: 'اللغة العربية',
-                icon: 'book-a',
-                badgeBg: 'bg-amber-100 dark:bg-amber-900/40',
-                badgeText: 'text-amber-700 dark:text-amber-300',
-                barColor: 'bg-amber-500',
-                borderColor: 'border-r-amber-500',
-                targets: { exam: 8, eval: 15, bank: 80 },
-                targetLabels: { exam: 'امتحان', eval: 'تقييم أسبوعي', bank: 'صفحة بنك' }
+                name: 'لغة عربية', icon: 'bi-book-half',
+                badge: 'bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300',
+                bar: 'bg-amber-500', border: 'border-r-amber-500',
+                targets: { exam: 8, bank: 80 }, labels: { exam: 'امتحان', bank: 'صفحة بنك' }
             },
             english: {
-                id: 'english',
-                name: 'اللغة الإنجليزية',
-                icon: 'languages',
-                badgeBg: 'bg-purple-100 dark:bg-purple-900/40',
-                badgeText: 'text-purple-700 dark:text-purple-300',
-                barColor: 'bg-purple-500',
-                borderColor: 'border-r-purple-500',
-                targets: { exam: 30, eval: 15 },
-                targetLabels: { exam: 'امتحان', eval: 'تقييم أسبوعي' }
-            },
-            philosophy: {
-                id: 'philosophy',
-                name: 'الفلسفة',
-                icon: 'sparkles',
-                badgeBg: 'bg-pink-100 dark:bg-pink-900/40',
-                badgeText: 'text-pink-700 dark:text-pink-300',
-                barColor: 'bg-pink-500',
-                borderColor: 'border-r-pink-500',
-                targets: { exam: 20 },
-                targetLabels: { exam: 'امتحان' }
+                name: 'لغة إنجليزية', icon: 'bi-translate',
+                badge: 'bg-purple-100 text-purple-700 dark:bg-purple-900/40 dark:text-purple-300',
+                bar: 'bg-purple-500', border: 'border-r-purple-500',
+                targets: { exam: 30 }, labels: { exam: 'امتحان' }
             },
             review: {
-                id: 'review',
-                name: 'مراجعة عامة',
-                icon: 'refresh-cw',
-                badgeBg: 'bg-cyan-100 dark:bg-cyan-900/40',
-                badgeText: 'text-cyan-700 dark:text-cyan-300',
-                barColor: 'bg-cyan-500',
-                borderColor: 'border-r-cyan-500'
+                name: 'مراجعة عامة', icon: 'bi-arrow-repeat',
+                badge: 'bg-cyan-100 text-cyan-700 dark:bg-cyan-900/40 dark:text-cyan-300',
+                bar: 'bg-cyan-500', border: 'border-r-cyan-500',
+                targets: { session: 14 }, labels: { session: 'ساعة مراجعة' }
             },
             homework: {
-                id: 'homework',
-                name: 'حل الواجبات',
-                icon: 'pen-tool',
-                badgeBg: 'bg-slate-200 dark:bg-slate-800',
-                badgeText: 'text-slate-700 dark:text-slate-300',
-                barColor: 'bg-slate-500',
-                borderColor: 'border-r-slate-500'
+                name: 'حل واجبات', icon: 'bi-pencil-square',
+                badge: 'bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300',
+                bar: 'bg-slate-500', border: 'border-r-slate-500',
+                targets: { session: 14 }, labels: { session: 'ساعة واجبات' }
             }
         };
 
-        /**
-         * توليد بيانات الـ 15 يوماً بالتوزيع الرياضي الدقيق المطلوب
-         */
-        function generateScheduleData() {
+        /* توليد جدول 14 يوماً: السبت 19 ديسمبر 2026 ← الجمعة 1 يناير 2027 */
+        function buildSchedule() {
             const days = [];
-            const startDate = new Date(2026, 11, 18); // الجمعة 18 ديسمبر 2026 (الشهر يبدأ من 0)
-            const arabicDayNames = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
-            const arabicMonths = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+            const start = new Date(2026, 11, 19);
+            const arDays = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+            const arMonths = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
 
-            for (let d = 1; d <= 15; d++) {
-                const currentDate = new Date(startDate);
-                currentDate.setDate(startDate.getDate() + (d - 1));
-                const dayName = arabicDayNames[currentDate.getDay()];
-                const dateStr = `${currentDate.getDate()} ${arabicMonths[currentDate.getMonth()]}`;
-                const shortDate = `${currentDate.getDate()}/${currentDate.getMonth() + 1}`;
-
+            for (let d = 1; d <= 14; d++) {
+                const dt = new Date(start);
+                dt.setDate(start.getDate() + (d - 1));
                 const tasks = [];
 
-                // 1. الرياضيات (ساعة 1): 2 امتحان (أيام 1-10) و1 امتحان (أيام 11-15) = 25 | 1 تقييم يومياً = 15
-                const mathExams = d <= 10 ? 2 : 1;
-                tasks.push({
-                    id: `d${d}_math_exam`,
-                    subject: 'math',
-                    hour: 1,
-                    title: mathExams === 2 ? 'حل 2 امتحان رياضيات' : 'حل 1 امتحان رياضيات',
-                    type: 'exam',
-                    count: mathExams
-                });
-                tasks.push({
-                    id: `d${d}_math_eval`,
-                    subject: 'math',
-                    hour: 1,
-                    title: 'حل 1 تقييم أسبوعي رياضيات',
-                    type: 'eval',
-                    count: 1
-                });
+                // رياضيات: 2 امتحان لأول 11 يوم + 1 امتحان لآخر 3 أيام = 25
+                const mathExams = d <= 11 ? 2 : 1;
+                tasks.push({ id: `d${d}_m_ex`, subject: 'math', hour: 1, type: 'exam', count: mathExams, title: `حل ${mathExams} امتحان رياضيات` });
 
-                // 2. العلوم (ساعة 2): 2 محافظة (1-9) و1 (10-15) = 24 | 1 تقييم (1-13) = 13 | 5 ص بنك (1-10) و4 ص (11-15) = 70
-                const sciGovs = d <= 9 ? 2 : 1;
-                const sciBank = d <= 10 ? 5 : 4;
-                tasks.push({
-                    id: `d${d}_sci_gov`,
-                    subject: 'science',
-                    hour: 2,
-                    title: sciGovs === 2 ? 'حل 2 محافظة علوم' : 'حل 1 محافظة علوم',
-                    type: 'gov',
-                    count: sciGovs
-                });
-                if (d <= 13) {
-                    tasks.push({
-                        id: `d${d}_sci_eval`,
-                        subject: 'science',
-                        hour: 2,
-                        title: 'حل 1 تقييم أسبوعي علوم',
-                        type: 'eval',
-                        count: 1
-                    });
+                // علوم: 2 محافظة لأول 10 أيام + 1 لآخر 4 أيام = 24 | 5 صفحات بنك يومياً = 70
+                const sciGovs = d <= 10 ? 2 : 1;
+                tasks.push({ id: `d${d}_s_gov`, subject: 'science', hour: 2, type: 'gov', count: sciGovs, title: `حل ${sciGovs} محافظة علوم` });
+                tasks.push({ id: `d${d}_s_bnk`, subject: 'science', hour: 2, type: 'bank', count: 5, title: 'حل 5 صفحات بنك أسئلة علوم' });
+
+                // عربي: 1 امتحان في 8 أيام متفرقة (1,3,5,7,9,11,13,14) = 8 | 6 ص لأول 10 أيام + 5 ص لآخر 4 = 80
+                if ([1, 3, 5, 7, 9, 11, 13, 14].includes(d)) {
+                    tasks.push({ id: `d${d}_a_ex`, subject: 'arabic', hour: 3, type: 'exam', count: 1, title: 'حل 1 امتحان لغة عربية' });
                 }
-                tasks.push({
-                    id: `d${d}_sci_bank`,
-                    subject: 'science',
-                    hour: 2,
-                    title: `حل ${sciBank} صفحات من بنك أسئلة العلوم`,
-                    type: 'bank',
-                    count: sciBank
-                });
+                const arBank = d <= 10 ? 6 : 5;
+                tasks.push({ id: `d${d}_a_bnk`, subject: 'arabic', hour: 3, type: 'bank', count: arBank, title: `حل ${arBank} صفحات بنك أسئلة عربي` });
 
-                // 3. اللغة العربية (ساعة 3): 1 امتحان في الأيام الفردية = 8 | 1 تقييم يومياً = 15 | 6 ص (1-5) و5 ص (6-15) = 80
-                if (d % 2 === 1) {
-                    tasks.push({
-                        id: `d${d}_ar_exam`,
-                        subject: 'arabic',
-                        hour: 3,
-                        title: 'حل 1 امتحان لغة عربية',
-                        type: 'exam',
-                        count: 1
-                    });
-                }
-                tasks.push({
-                    id: `d${d}_ar_eval`,
-                    subject: 'arabic',
-                    hour: 3,
-                    title: 'حل 1 تقييم أسبوعي لغة عربية',
-                    type: 'eval',
-                    count: 1
-                });
-                const arBank = d <= 5 ? 6 : 5;
-                tasks.push({
-                    id: `d${d}_ar_bank`,
-                    subject: 'arabic',
-                    hour: 3,
-                    title: `حل ${arBank} صفحات من بنك أسئلة العربي`,
-                    type: 'bank',
-                    count: arBank
-                });
+                // انجليزي: 3 امتحانات يومي 1 و 8 + 2 امتحان لباقي الـ 12 يوماً = 30
+                const enExams = (d === 1 || d === 8) ? 3 : 2;
+                tasks.push({ id: `d${d}_e_ex`, subject: 'english', hour: 4, type: 'exam', count: enExams, title: `حل ${enExams} امتحان لغة إنجليزية` });
 
-                // 4. اللغة الإنجليزية (ساعة 4): 2 امتحان يومياً = 30 | 1 تقييم يومياً = 15
-                tasks.push({
-                    id: `d${d}_en_exam`,
-                    subject: 'english',
-                    hour: 4,
-                    title: 'حل 2 امتحان لغة إنجليزية',
-                    type: 'exam',
-                    count: 2
-                });
-                tasks.push({
-                    id: `d${d}_en_eval`,
-                    subject: 'english',
-                    hour: 4,
-                    title: 'حل 1 تقييم أسبوعي لغة إنجليزية',
-                    type: 'eval',
-                    count: 1
-                });
+                // مراجعة عامة: ساعة يومياً = 14
+                tasks.push({ id: `d${d}_rev`, subject: 'review', hour: 5, type: 'session', count: 1, title: 'ساعة مراجعة عامة وتثبيت الأخطاء' });
 
-                // 5. الفلسفة (ساعة 5): 2 امتحان (1-5) و1 امتحان (6-15) = 20
-                const philExams = d <= 5 ? 2 : 1;
-                tasks.push({
-                    id: `d${d}_phil_exam`,
-                    subject: 'philosophy',
-                    hour: 5,
-                    title: philExams === 2 ? 'حل 2 امتحان فلسفة' : 'حل 1 امتحان فلسفة',
-                    type: 'exam',
-                    count: philExams
-                });
-
-                // 6. المراجعة العامة (ساعة 6)
-                tasks.push({
-                    id: `d${d}_review`,
-                    subject: 'review',
-                    hour: 6,
-                    title: 'ساعة مراجعة عامة وتثبيت أخطاء اليوم',
-                    type: 'general',
-                    count: 1
-                });
-
-                // 7. الواجبات (ساعة 7)
-                tasks.push({
-                    id: `d${d}_homework`,
-                    subject: 'homework',
-                    hour: 7,
-                    title: 'ساعة حل واجبات يومية',
-                    type: 'general',
-                    count: 1
-                });
+                // حل واجبات: ساعة يومياً = 14
+                tasks.push({ id: `d${d}_hw`, subject: 'homework', hour: 6, type: 'session', count: 1, title: 'ساعة حل واجبات يومية' });
 
                 days.push({
                     dayNumber: d,
-                    dayName,
-                    dateStr,
-                    shortDate,
+                    dayName: arDays[dt.getDay()],
+                    dateStr: `${dt.getDate()} ${arMonths[dt.getMonth()]}`,
+                    shortDate: `${dt.getDate()}/${dt.getMonth() + 1}`,
                     tasks
                 });
             }
             return days;
         }
 
-        const SCHEDULE_DATA = generateScheduleData();
+        const SCHEDULE = buildSchedule();
+        const STORAGE_TASKS = 'study14_tasks_v2';
+        const STORAGE_NOTES = 'study14_notes_v2';
 
-        /**
-         * حالة التطبيق (State) مع الحفظ في localStorage
-         */
-        let completedTasks = JSON.parse(localStorage.getItem('study_completed_tasks')) || {};
-        let dailyNotes = JSON.parse(localStorage.getItem('study_daily_notes')) || {};
-        let selectedDay = 'all'; // 'all' أو رقم اليوم 1..15
+        let completed = JSON.parse(localStorage.getItem(STORAGE_TASKS)) || {};
+        let notes = JSON.parse(localStorage.getItem(STORAGE_NOTES)) || {};
+        let selectedDay = 'all';
         let filterSubject = 'all';
-        let filterStatus = 'all'; // 'all' | 'pending' | 'completed'
+        let filterStatus = 'all';
+        let openDays = new Set([1]); // افتراضياً اليوم الأول مفتوح
 
         function saveState() {
-            localStorage.setItem('study_completed_tasks', JSON.stringify(completedTasks));
-            localStorage.setItem('study_daily_notes', JSON.stringify(dailyNotes));
+            localStorage.setItem(STORAGE_TASKS, JSON.stringify(completed));
+            localStorage.setItem(STORAGE_NOTES, JSON.stringify(notes));
         }
 
-        /**
-         * إظهار إشعار Toast
-         */
-        let toastTimeout;
         function showToast(msg) {
-            const toast = document.getElementById('toast');
-            document.getElementById('toastMessage').textContent = msg;
-            toast.classList.remove('hidden');
-            clearTimeout(toastTimeout);
-            toastTimeout = setTimeout(() => {
-                toast.classList.add('hidden');
-            }, 2200);
+            const t = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = msg;
+            t.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => t.classList.add('hidden'), 2200);
         }
 
-        /**
-         * تحديث الإحصائيات العلوية (التقدم الكلي وبطاقات المواد)
-         */
+        /* تحديث الإحصائيات الكلية وبطاقات المواد */
         function renderStats() {
-            let totalTasks = 0;
-            let doneTasks = 0;
-
-            const subjectCounters = {
-                math: { exam: 0, eval: 0 },
-                science: { gov: 0, eval: 0, bank: 0 },
-                arabic: { exam: 0, eval: 0, bank: 0 },
-                english: { exam: 0, eval: 0 },
-                philosophy: { exam: 0 }
+            let totalTasks = 0, doneTasks = 0;
+            const counters = {
+                math: { exam: 0 },
+                science: { gov: 0, bank: 0 },
+                arabic: { exam: 0, bank: 0 },
+                english: { exam: 0 },
+                review: { session: 0 },
+                homework: { session: 0 }
             };
 
-            SCHEDULE_DATA.forEach(day => {
-                day.tasks.forEach(task => {
-                    totalTasks++;
-                    if (completedTasks[task.id]) {
-                        doneTasks++;
-                        if (subjectCounters[task.subject] && subjectCounters[task.subject][task.type] !== undefined) {
-                            subjectCounters[task.subject][task.type] += task.count;
-                        }
-                    }
-                });
-            });
+            SCHEDULE.forEach(day => day.tasks.forEach(t => {
+                totalTasks++;
+                if (completed[t.id]) {
+                    doneTasks++;
+                    if (counters[t.subject]?.[t.type] !== undefined) counters[t.subject][t.type] += t.count;
+                }
+            }));
 
-            const overallPct = totalTasks === 0 ? 0 : Math.round((doneTasks / totalTasks) * 100);
-            document.getElementById('overallPercent').textContent = `${overallPct}%`;
-            document.getElementById('overallProgressBar').style.width = `${overallPct}%`;
-            document.getElementById('overallStatsText').textContent = `تم إنجاز ${doneTasks} مهمة من أصل ${totalTasks} مهمة (المتبقي: ${totalTasks - doneTasks})`;
+            const pct = totalTasks ? Math.round((doneTasks / totalTasks) * 100) : 0;
+            document.getElementById('overallPercent').textContent = `${pct}%`;
+            document.getElementById('overallProgressBar').style.width = `${pct}%`;
+            document.getElementById('overallStatsText').textContent = `تم إنجاز ${doneTasks} مهمة من أصل ${totalTasks} (المتبقي: ${totalTasks - doneTasks})`;
 
-            // تحديث بطاقات الـ 5 مواد الأساسية
-            const grid = document.getElementById('subjectStatsGrid');
-            const mainSubjects = ['math', 'science', 'arabic', 'english', 'philosophy'];
-
-            grid.innerHTML = mainSubjects.map(subId => {
-                const s = SUBJECTS[subId];
-                const counts = subjectCounters[subId];
-                let totalTargetUnits = 0;
-                let totalDoneUnits = 0;
-
-                const detailsHtml = Object.keys(s.targets).map(key => {
-                    const target = s.targets[key];
-                    const done = counts[key] || 0;
-                    const rem = Math.max(0, target - done);
-                    totalTargetUnits += target;
-                    totalDoneUnits += done;
-                    return `
-                        <div class="flex items-center justify-between text-xs py-1 border-b border-slate-100 dark:border-slate-800/80 last:border-0">
-                            <span class="text-slate-600 dark:text-slate-400">${s.targetLabels[key]}</span>
-                            <span class="font-bold">
-                                <span class="text-emerald-600 dark:text-emerald-400">${done}</span>
-                                <span class="text-slate-400">/ ${target}</span>
-                                <span class="text-[10px] text-slate-400 mr-1">(متبقي ${rem})</span>
-                            </span>
-                        </div>
-                    `;
+            document.getElementById('subjectStatsGrid').innerHTML = Object.keys(SUBJECTS).map(id => {
+                const s = SUBJECTS[id];
+                let tSum = 0, dSum = 0;
+                const rows = Object.keys(s.targets).map(k => {
+                    const target = s.targets[k], done = counters[id][k] || 0;
+                    tSum += target; dSum += done;
+                    return `<div class="flex justify-between text-xs py-1 border-b border-slate-100 dark:border-slate-800/70 last:border-0">
+                        <span class="text-slate-600 dark:text-slate-400">${s.labels[k]}</span>
+                        <span class="font-bold"><span class="text-emerald-600 dark:text-emerald-400">${done}</span> / ${target} <span class="text-[10px] text-slate-400">(باقي ${Math.max(0, target - done)})</span></span>
+                    </div>`;
                 }).join('');
-
-                const pct = totalTargetUnits === 0 ? 0 : Math.round((totalDoneUnits / totalTargetUnits) * 100);
-
-                return `
-                    <div class="glass-card rounded-2xl p-4 shadow-sm border-r-4 ${s.borderColor} flex flex-col justify-between">
-                        <div>
-                            <div class="flex items-center justify-between mb-3">
-                                <div class="flex items-center gap-2">
-                                    <div class="w-8 h-8 rounded-lg ${s.badgeBg} ${s.badgeText} flex items-center justify-center">
-                                        <i data-lucide="${s.icon}" class="w-4 h-4"></i>
-                                    </div>
-                                    <h3 class="font-bold text-sm">${s.name}</h3>
-                                </div>
-                                <span class="text-xs font-extrabold ${s.badgeText}">${pct}%</span>
-                            </div>
-                            <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden mb-3">
-                                <div class="h-full ${s.barColor} transition-all duration-500" style="width: ${pct}%"></div>
-                            </div>
+                const spct = tSum ? Math.round((dSum / tSum) * 100) : 0;
+                return `<div class="glass rounded-2xl p-4 shadow-sm border-r-4 ${s.border}">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="flex items-center gap-2">
+                            <span class="w-8 h-8 rounded-lg flex items-center justify-center ${s.badge}"><i class="bi ${s.icon}"></i></span>
+                            <h3 class="font-bold text-sm">${s.name}</h3>
                         </div>
-                        <div class="space-y-0.5">
-                            ${detailsHtml}
-                        </div>
+                        <span class="text-xs font-extrabold">${spct}%</span>
                     </div>
-                `;
+                    <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden mb-2.5">
+                        <div class="h-full ${s.bar} transition-all duration-500" style="width:${spct}%"></div>
+                    </div>
+                    ${rows}
+                </div>`;
             }).join('');
-
-            lucide.createIcons();
         }
 
-        /**
-         * رسم أزرار التنقل بين الأيام (اليوم 1..15 + عرض الكل)
-         */
+        /* شريط الأيام */
         function renderDayNav() {
-            const container = document.getElementById('dayNavContainer');
-            const isAllActive = selectedDay === 'all';
-
-            let html = `
-                <button onclick="selectDay('all')" class="shrink-0 px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 ${isAllActive ? 'bg-indigo-600 text-white shadow-md shadow-indigo-500/25' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'}">
-                    <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i> عرض الكل (15 يوم)
-                </button>
-            `;
-
-            SCHEDULE_DATA.forEach(day => {
-                const isActive = selectedDay === day.dayNumber;
-                const doneCount = day.tasks.filter(t => completedTasks[t.id]).length;
-                const isDayDone = doneCount === day.tasks.length;
-
-                html += `
-                    <button onclick="selectDay(${day.dayNumber})" class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition flex flex-col items-center min-w-[78px] relative ${isActive ? 'bg-indigo-600 text-white shadow-md shadow-indigo-500/25' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'}">
-                        ${isDayDone ? '<span class="absolute -top-1 -left-1 w-4 h-4 bg-emerald-500 text-white rounded-full flex items-center justify-center text-[10px] shadow">✓</span>' : ''}
-                        <span>اليوم ${day.dayNumber}</span>
-                        <span class="text-[10px] opacity-80">${day.dayName} ${day.shortDate}</span>
-                    </button>
-                `;
+            let html = `<button onclick="selectDay('all')" class="shrink-0 px-4 py-2 rounded-xl text-xs font-bold transition ${selectedDay === 'all' ? 'bg-indigo-600 text-white shadow' : 'bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700'}">عرض الكل (14 يوم)</button>`;
+            SCHEDULE.forEach(d => {
+                const done = d.tasks.filter(t => completed[t.id]).length;
+                const full = done === d.tasks.length;
+                html += `<button onclick="selectDay(${d.dayNumber})" class="shrink-0 relative px-3 py-2 rounded-xl text-xs font-bold flex flex-col items-center min-w-[74px] transition ${selectedDay === d.dayNumber ? 'bg-indigo-600 text-white shadow' : 'bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700'}">
+                    ${full ? '<span class="absolute -top-1 -left-1 w-4 h-4 rounded-full bg-emerald-500 text-white text-[10px] flex items-center justify-center">✓</span>' : ''}
+                    <span>يوم ${d.dayNumber}</span>
+                    <span class="text-[10px] opacity-80">${d.shortDate}</span>
+                </button>`;
             });
-
-            container.innerHTML = html;
-            lucide.createIcons();
+            document.getElementById('dayNavContainer').innerHTML = html;
         }
 
-        /**
-         * تغيير اليوم المحدد
-         */
-        function selectDay(day) {
-            selectedDay = day;
+        window.selectDay = d => {
+            selectedDay = d;
+            if (d !== 'all') openDays.add(d);
             renderDayNav();
             renderSchedule();
-        }
-
-        /**
-         * تبديل حالة إنجاز مهمة
-         */
-        function toggleTask(taskId) {
-            completedTasks[taskId] = !completedTasks[taskId];
-            if (!completedTasks[taskId]) {
-                delete completedTasks[taskId];
-            }
-            saveState();
-            renderStats();
-            renderDayNav();
-            renderSchedule();
-        }
-
-        /**
-         * حفظ ملاحظات اليوم
-         */
-        function saveNote(dayNum, value) {
-            dailyNotes[dayNum] = value;
-            saveState();
-        }
-
-        /**
-         * رسم الجدول اليومي بناءً على الفلاتر واليوم المحدد
-         */
-        function renderSchedule() {
-            const container = document.getElementById('daysScheduleContainer');
-            const daysToRender = selectedDay === 'all'
-                ? SCHEDULE_DATA
-                : SCHEDULE_DATA.filter(d => d.dayNumber === selectedDay);
-
-            const html = daysToRender.map(day => {
-                // حساب نسبة إنجاز اليوم الكلية قبل الفلترة
-                const totalDayTasks = day.tasks.length;
-                const doneDayTasks = day.tasks.filter(t => completedTasks[t.id]).length;
-                const dayPct = Math.round((doneDayTasks / totalDayTasks) * 100);
-
-                // تطبيق الفلاتر
-                const filteredTasks = day.tasks.filter(task => {
-                    const matchSub = filterSubject === 'all' || task.subject === filterSubject;
-                    const isDone = !!completedTasks[task.id];
-                    const matchStatus = filterStatus === 'all'
-                        || (filterStatus === 'completed' && isDone)
-                        || (filterStatus === 'pending' && !isDone);
-                    return matchSub && matchStatus;
-                });
-
-                const tasksHtml = filteredTasks.length === 0
-                    ? `<div class="col-span-full py-8 text-center text-sm text-slate-400">لا توجد مهام تطابق الفلتر المحدد في هذا اليوم.</div>`
-                    : filteredTasks.map(task => {
-                        const s = SUBJECTS[task.subject];
-                        const isDone = !!completedTasks[task.id];
-                        return `
-                            <label class="group relative flex items-start gap-3 p-3.5 rounded-xl bg-white dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-700 transition cursor-pointer shadow-sm ${isDone ? 'opacity-75 bg-slate-50 dark:bg-slate-900/40' : ''}">
-                                <input type="checkbox" class="task-checkbox peer sr-only" ${isDone ? 'checked' : ''} onchange="toggleTask('${task.id}')">
-                                <div class="mt-0.5 w-5 h-5 rounded-md border-2 border-slate-300 dark:border-slate-600 peer-checked:bg-emerald-500 peer-checked:border-emerald-500 flex items-center justify-center transition shrink-0 text-white">
-                                    <i data-lucide="check" class="w-3.5 h-3.5 ${isDone ? 'opacity-100' : 'opacity-0'}"></i>
-                                </div>
-                                <div class="flex-1 min-w-0">
-                                    <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
-                                        <span class="px-2 py-0.5 rounded-md text-[11px] font-bold ${s.badgeBg} ${s.badgeText}">${s.name}</span>
-                                        <span class="text-[11px] font-semibold text-slate-400 flex items-center gap-1">
-                                            <i data-lucide="clock" class="w-3 h-3"></i> الساعة ${task.hour}
-                                        </span>
-                                    </div>
-                                    <div class="task-title text-sm font-bold text-slate-800 dark:text-slate-100 leading-snug">${task.title}</div>
-                                </div>
-                            </label>
-                        `;
-                    }).join('');
-
-                const noteValue = dailyNotes[day.dayNumber] || '';
-
-                return `
-                    <article class="glass-card rounded-2xl p-5 sm:p-6 shadow-sm">
-                        <!-- رأس البطاقة اليومية -->
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5 pb-4 border-b border-slate-200/70 dark:border-slate-800/70">
-                            <div class="flex items-center gap-3">
-                                <div class="w-12 h-12 rounded-2xl ${dayPct === 100 ? 'bg-emerald-500 text-white' : 'bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300'} flex flex-col items-center justify-center font-extrabold leading-none shadow-sm">
-                                    <span class="text-xs opacity-80">يوم</span>
-                                    <span class="text-lg">${day.dayNumber}</span>
-                                </div>
-                                <div>
-                                    <h3 class="text-lg font-extrabold flex items-center gap-2">
-                                        ${day.dayName} - ${day.dateStr}
-                                        ${dayPct === 100 ? '<span class="px-2 py-0.5 rounded-full text-[11px] bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300 font-bold">مكتمل 🎉</span>' : ''}
-                                    </h3>
-                                    <p class="text-xs text-slate-500 dark:text-slate-400">تم إنجاز ${doneDayTasks} من ${totalDayTasks} مهمة • 7 ساعات دراسية</p>
-                                </div>
-                            </div>
-
-                            <div class="flex items-center gap-3 sm:w-56">
-                                <div class="flex-1 h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
-                                    <div class="h-full ${dayPct === 100 ? 'bg-emerald-500' : 'bg-indigo-500'} rounded-full transition-all duration-500" style="width: ${dayPct}%"></div>
-                                </div>
-                                <span class="text-sm font-extrabold min-w-[38px] text-left">${dayPct}%</span>
-                            </div>
-                        </div>
-
-                        <!-- شبكة المهام -->
-                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 mb-5">
-                            ${tasksHtml}
-                        </div>
-
-                        <!-- ملاحظات اليوم -->
-                        <div class="pt-4 border-t border-slate-200/70 dark:border-slate-800/70">
-                            <label class="text-xs font-bold text-slate-500 dark:text-slate-400 flex items-center gap-1.5 mb-2">
-                                <i data-lucide="sticky-note" class="w-3.5 h-3.5 text-amber-500"></i>
-                                ملاحظات سريعة وأخطاء تحتاج مراجعة لهذا اليوم:
-                            </label>
-                            <textarea
-                                rows="2"
-                                placeholder="اكتب هنا أي مسألة وقفت معاك أو ملاحظة لليوم..."
-                                oninput="saveNote(${day.dayNumber}, this.value)"
-                                class="w-full rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 transition resize-none"
-                            >${noteValue}</textarea>
-                        </div>
-                    </article>
-                `;
-            }).join('');
-
-            container.innerHTML = html;
-            lucide.createIcons();
-        }
-
-        /**
-         * الفلاتر (المادة والحالة)
-         */
-        document.querySelectorAll('.filter-subject').forEach(btn => {
-            btn.addEventListener('click', () => {
-                filterSubject = btn.dataset.subject;
-                document.querySelectorAll('.filter-subject').forEach(b => {
-                    b.classList.remove('ring-2', 'ring-offset-2', 'ring-indigo-500', 'dark:ring-offset-slate-900');
-                });
-                btn.classList.add('ring-2', 'ring-offset-2', 'ring-indigo-500', 'dark:ring-offset-slate-900');
-                renderSchedule();
-            });
-        });
-
-        document.querySelectorAll('.filter-status').forEach(btn => {
-            btn.addEventListener('click', () => {
-                filterStatus = btn.dataset.status;
-                document.querySelectorAll('.filter-status').forEach(b => {
-                    b.classList.remove('bg-white', 'dark:bg-slate-700', 'shadow-sm', 'text-slate-900', 'dark:text-white');
-                    b.classList.add('text-slate-600', 'dark:text-slate-400');
-                });
-                btn.classList.add('bg-white', 'dark:bg-slate-700', 'shadow-sm', 'text-slate-900', 'dark:text-white');
-                btn.classList.remove('text-slate-600', 'dark:text-slate-400');
-                renderSchedule();
-            });
-        });
-
-        /**
-         * العداد التنازلي حتى الجمعة 1 يناير 2027 الساعة 00:00
-         */
-        function updateCountdown() {
-            const targetDate = new Date(2027, 0, 1, 0, 0, 0).getTime();
-            const now = new Date().getTime();
-            const diff = targetDate - now;
-
-            if (diff <= 0) {
-                document.getElementById('cdDays').textContent = '00';
-                document.getElementById('cdHours').textContent = '00';
-                document.getElementById('cdMinutes').textContent = '00';
-                document.getElementById('cdSeconds').textContent = '00';
-                return;
-            }
-
-            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
-
-            document.getElementById('cdDays').textContent = String(days).padStart(2, '0');
-            document.getElementById('cdHours').textContent = String(hours).padStart(2, '0');
-            document.getElementById('cdMinutes').textContent = String(minutes).padStart(2, '0');
-            document.getElementById('cdSeconds').textContent = String(seconds).padStart(2, '0');
-        }
-        setInterval(updateCountdown, 1000);
-        updateCountdown();
-
-        /**
-         * مؤقت المذاكرة (Focus Timer / Pomodoro) مع تنبيه صوتي
-         */
-        let timerSeconds = 60 * 60;
-        let timerInitial = 60 * 60;
-        let timerInterval = null;
-
-        function formatTimer(sec) {
-            const m = Math.floor(sec / 60);
-            const s = sec % 60;
-            return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-        }
-
-        function updateTimerDisplay() {
-            const formatted = formatTimer(timerSeconds);
-            document.getElementById('timerDisplay').textContent = formatted;
-            document.getElementById('navTimerDisplay').textContent = timerInterval ? formatted : 'مؤقت المذاكرة';
-        }
-
-        function playBeep() {
-            try {
-                const ctx = new (window.AudioContext || window.webkitAudioContext)();
-                const osc = ctx.createOscillator();
-                const gain = ctx.createGain();
-                osc.type = 'sine';
-                osc.frequency.setValueAtTime(523.25, ctx.currentTime); // نغمة C5
-                gain.gain.setValueAtTime(0.3, ctx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 1.2);
-                osc.connect(gain);
-                gain.connect(ctx.destination);
-                osc.start();
-                osc.stop(ctx.currentTime + 1.2);
-            } catch (e) {
-                console.log('Audio not supported');
-            }
-        }
-
-        window.setTimerPreset = function(minutes) {
-            clearInterval(timerInterval);
-            timerInterval = null;
-            timerInitial = minutes * 60;
-            timerSeconds = timerInitial;
-            document.getElementById('timerStartBtn').classList.remove('hidden');
-            document.getElementById('timerPauseBtn').classList.add('hidden');
-            updateTimerDisplay();
         };
 
-        document.getElementById('toggleTimerBtn').addEventListener('click', () => {
-            document.getElementById('timerPanel').classList.toggle('hidden');
-        });
+        window.toggleAccordion = d => {
+            if (openDays.has(d)) openDays.delete(d);
+            else openDays.add(d);
+            renderSchedule();
+        };
 
-        document.getElementById('timerStartBtn').addEventListener('click', () => {
-            if (timerInterval) return;
-            document.getElementById('timerStartBtn').classList.add('hidden');
-            document.getElementById('timerPauseBtn').classList.remove('hidden');
-            timerInterval = setInterval(() => {
-                if (timerSeconds > 0) {
-                    timerSeconds--;
-                    updateTimerDisplay();
-                } else {
-                    clearInterval(timerInterval);
-                    timerInterval = null;
-                    playBeep();
-                    showToast('انتهت مدة المؤقت! أحسنت يا بطل 🎉');
-                    document.getElementById('timerStartBtn').classList.remove('hidden');
-                    document.getElementById('timerPauseBtn').classList.add('hidden');
-                    updateTimerDisplay();
-                }
-            }, 1000);
-        });
-
-        document.getElementById('timerPauseBtn').addEventListener('click', () => {
-            clearInterval(timerInterval);
-            timerInterval = null;
-            document.getElementById('timerStartBtn').classList.remove('hidden');
-            document.getElementById('timerPauseBtn').classList.add('hidden');
-            updateTimerDisplay();
-        });
-
-        document.getElementById('timerResetBtn').addEventListener('click', () => {
-            clearInterval(timerInterval);
-            timerInterval = null;
-            timerSeconds = timerInitial;
-            document.getElementById('timerStartBtn').classList.remove('hidden');
-            document.getElementById('timerPauseBtn').classList.add('hidden');
-            updateTimerDisplay();
-        });
-
-        /**
-         * الوضع الليلي والنهاري (Dark / Light Mode)
-         */
-        const themeToggle = document.getElementById('themeToggle');
-        const savedTheme = localStorage.getItem('study_theme');
-        if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-            document.documentElement.classList.add('dark');
-        } else {
-            document.documentElement.classList.remove('dark');
-        }
-
-        themeToggle.addEventListener('click', () => {
-            document.documentElement.classList.toggle('dark');
-            const isDark = document.documentElement.classList.contains('dark');
-            localStorage.setItem('study_theme', isDark ? 'dark' : 'light');
-        });
-
-        /**
-         * نافذة إعادة تعيين التقدم
-         */
-        const resetModal = document.getElementById('resetModal');
-        document.getElementById('resetProgressBtn').addEventListener('click', () => {
-            resetModal.classList.remove('hidden');
-        });
-        document.getElementById('cancelResetBtn').addEventListener('click', () => {
-            resetModal.classList.add('hidden');
-        });
-        document.getElementById('confirmResetBtn').addEventListener('click', () => {
-            completedTasks = {};
-            dailyNotes = {};
+        window.toggleTask = id => {
+            if (completed[id]) delete completed[id];
+            else completed[id] = true;
             saveState();
             renderStats();
             renderDayNav();
             renderSchedule();
+        };
+
+        window.saveNote = (d, val) => {
+            notes[d] = val;
+            saveState();
+        };
+
+        /* رسم بطاقات الأيام القابلة للطي */
+        function renderSchedule() {
+            const list = selectedDay === 'all' ? SCHEDULE : SCHEDULE.filter(d => d.dayNumber === selectedDay);
+            document.getElementById('daysScheduleContainer').innerHTML = list.map(day => {
+                const doneCount = day.tasks.filter(t => completed[t.id]).length;
+                const pct = Math.round((doneCount / day.tasks.length) * 100);
+                const isOpen = selectedDay !== 'all' || openDays.has(day.dayNumber);
+
+                const filtered = day.tasks.filter(t => {
+                    const mSub = filterSubject === 'all' || t.subject === filterSubject;
+                    const isDone = !!completed[t.id];
+                    const mSt = filterStatus === 'all' || (filterStatus === 'completed' && isDone) || (filterStatus === 'pending' && !isDone);
+                    return mSub && mSt;
+                });
+
+                const tasksHtml = filtered.length
+                    ? filtered.map(t => {
+                        const s = SUBJECTS[t.subject];
+                        const isDone = !!completed[t.id];
+                        return `<label class="flex items-start gap-3 p-3.5 rounded-xl bg-white dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 hover:border-indigo-400 cursor-pointer transition shadow-sm">
+                            <input type="checkbox" class="task-cb sr-only" ${isDone ? 'checked' : ''} onchange="toggleTask('${t.id}')">
+                            <span class="cb-box mt-0.5 w-5 h-5 rounded-md border-2 border-slate-300 dark:border-slate-600 flex items-center justify-center shrink-0 text-white text-xs transition"><i class="bi bi-check-lg ${isDone ? 'opacity-100' : 'opacity-0'}"></i></span>
+                            <div class="task-content flex-1 min-w-0">
+                                <div class="flex items-center justify-between gap-2 mb-1">
+                                    <span class="px-2 py-0.5 rounded text-[11px] font-bold ${s.badge}">${s.name}</span>
+                                    <span class="text-[11px] text-slate-400"><i class="bi bi-clock ml-1"></i>الساعة ${t.hour}</span>
+                                </div>
+                                <div class="task-title text-sm font-bold leading-snug">${t.title}</div>
+                            </div>
+                        </label>`;
+                    }).join('')
+                    : `<div class="col-span-full py-6 text-center text-sm text-slate-400">لا توجد مهام مطابقة للفلتر في هذا اليوم.</div>`;
+
+                return `<article class="glass rounded-2xl shadow-sm overflow-hidden">
+                    <button type="button" onclick="toggleAccordion(${day.dayNumber})" class="w-full p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-right hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-xl ${pct === 100 ? 'bg-emerald-500 text-white' : 'bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300'} flex flex-col items-center justify-center font-extrabold leading-none shrink-0">
+                                <span class="text-[10px] opacity-80">يوم</span>
+                                <span class="text-base">${day.dayNumber}</span>
+                            </div>
+                            <div>
+                                <h3 class="text-base sm:text-lg font-extrabold">${day.dayName} - ${day.dateStr} ${pct === 100 ? '<span class="mr-2 px-2 py-0.5 text-[10px] rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">مكتمل</span>' : ''}</h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">إنجاز ${doneCount} من ${day.tasks.length} مهمة • 6 ساعات</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 sm:w-52">
+                            <div class="flex-1 h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full ${pct === 100 ? 'bg-emerald-500' : 'bg-indigo-500'} transition-all duration-500" style="width:${pct}%"></div>
+                            </div>
+                            <span class="text-xs font-extrabold w-9 text-left">${pct}%</span>
+                            <i class="bi bi-chevron-${isOpen ? 'up' : 'down'} text-slate-400"></i>
+                        </div>
+                    </button>
+                    <div class="${isOpen ? 'block' : 'hidden'} p-4 sm:p-5 pt-0 border-t border-slate-200/70 dark:border-slate-800/70 space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 pt-4">${tasksHtml}</div>
+                        <div>
+                            <label class="text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5 block"><i class="bi bi-journal-text text-amber-500 ml-1"></i>ملاحظات اليوم:</label>
+                            <textarea rows="2" oninput="saveNote(${day.dayNumber}, this.value)" placeholder="سجل أي نقطة أو مسألة تحتاج مراجعة..." class="w-full rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none">${notes[day.dayNumber] || ''}</textarea>
+                        </div>
+                    </div>
+                </article>`;
+            }).join('');
+        }
+
+        /* الفلاتر */
+        document.querySelectorAll('.filter-sub').forEach(b => b.addEventListener('click', () => {
+            filterSubject = b.dataset.subject;
+            document.querySelectorAll('.filter-sub').forEach(x => x.classList.remove('ring-2', 'ring-indigo-500', 'ring-offset-2', 'dark:ring-offset-slate-900'));
+            b.classList.add('ring-2', 'ring-indigo-500', 'ring-offset-2', 'dark:ring-offset-slate-900');
+            renderSchedule();
+        }));
+        document.querySelectorAll('.filter-st').forEach(b => b.addEventListener('click', () => {
+            filterStatus = b.dataset.status;
+            document.querySelectorAll('.filter-st').forEach(x => {
+                x.classList.remove('bg-white', 'dark:bg-slate-700', 'shadow-sm', 'text-slate-900', 'dark:text-white');
+                x.classList.add('text-slate-600', 'dark:text-slate-400');
+            });
+            b.classList.add('bg-white', 'dark:bg-slate-700', 'shadow-sm', 'text-slate-900', 'dark:text-white');
+            b.classList.remove('text-slate-600', 'dark:text-slate-400');
+            renderSchedule();
+        }));
+
+        /* العداد التنازلي حتى 1 يناير 2027 */
+        function tickCountdown() {
+            const diff = Math.max(0, new Date(2027, 0, 1, 0, 0, 0).getTime() - Date.now());
+            document.getElementById('cdDays').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+            document.getElementById('cdHours').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+            document.getElementById('cdMinutes').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+            document.getElementById('cdSeconds').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+        }
+        setInterval(tickCountdown, 1000);
+        tickCountdown();
+
+        /* مؤقت المذاكرة مع تنبيه Web Audio API */
+        let timerSec = 3600, timerInit = 3600, timerInt = null;
+        const fmt = s => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+        const syncTimer = () => {
+            document.getElementById('timerDisplay').textContent = fmt(timerSec);
+            document.getElementById('navTimerLabel').textContent = timerInt ? fmt(timerSec) : 'مؤقت المذاكرة';
+        };
+        function playChime() {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator(), g = ctx.createGain();
+                osc.type = 'sine'; osc.frequency.setValueAtTime(587.33, ctx.currentTime);
+                g.gain.setValueAtTime(0.25, ctx.currentTime);
+                g.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 1.2);
+                osc.connect(g); g.connect(ctx.destination);
+                osc.start(); osc.stop(ctx.currentTime + 1.2);
+            } catch (e) {}
+        }
+        window.setTimerPreset = m => {
+            clearInterval(timerInt); timerInt = null;
+            timerInit = timerSec = m * 60;
+            document.getElementById('timerStartBtn').classList.remove('hidden');
+            document.getElementById('timerPauseBtn').classList.add('hidden');
+            syncTimer();
+        };
+        document.getElementById('toggleTimerBtn').onclick = () => document.getElementById('timerPanel').classList.toggle('hidden');
+        document.getElementById('timerStartBtn').onclick = () => {
+            if (timerInt) return;
+            document.getElementById('timerStartBtn').classList.add('hidden');
+            document.getElementById('timerPauseBtn').classList.remove('hidden');
+            timerInt = setInterval(() => {
+                if (timerSec > 0) { timerSec--; syncTimer(); }
+                else {
+                    clearInterval(timerInt); timerInt = null; playChime();
+                    showToast('انتهت مدة المؤقت! أحسنت');
+                    document.getElementById('timerStartBtn').classList.remove('hidden');
+                    document.getElementById('timerPauseBtn').classList.add('hidden');
+                    syncTimer();
+                }
+            }, 1000);
+        };
+        document.getElementById('timerPauseBtn').onclick = () => {
+            clearInterval(timerInt); timerInt = null;
+            document.getElementById('timerStartBtn').classList.remove('hidden');
+            document.getElementById('timerPauseBtn').classList.add('hidden');
+            syncTimer();
+        };
+        document.getElementById('timerResetBtn').onclick = () => {
+            clearInterval(timerInt); timerInt = null; timerSec = timerInit;
+            document.getElementById('timerStartBtn').classList.remove('hidden');
+            document.getElementById('timerPauseBtn').classList.add('hidden');
+            syncTimer();
+        };
+
+        /* حفظ المظهر في Cookies */
+        const getCookie = name => document.cookie.split('; ').find(r => r.startsWith(name + '='))?.split('=')[1];
+        const setCookie = (name, val) => document.cookie = `${name}=${val};path=/;max-age=31536000;SameSite=Lax`;
+        if (getCookie('study_theme') === 'dark') document.documentElement.classList.add('dark');
+        document.getElementById('themeToggle').onclick = () => {
+            const isDark = document.documentElement.classList.toggle('dark');
+            setCookie('study_theme', isDark ? 'dark' : 'light');
+        };
+
+        /* إعادة التعيين */
+        const resetModal = document.getElementById('resetModal');
+        document.getElementById('resetProgressBtn').onclick = () => resetModal.classList.remove('hidden');
+        document.getElementById('cancelResetBtn').onclick = () => resetModal.classList.add('hidden');
+        document.getElementById('confirmResetBtn').onclick = () => {
+            completed = {}; notes = {}; saveState();
+            renderStats(); renderDayNav(); renderSchedule();
             resetModal.classList.add('hidden');
             showToast('تمت إعادة تعيين التقدم بنجاح');
-        });
+        };
 
-        /**
-         * التشغيل المبدئي عند تحميل الصفحة
-         */
-        window.addEventListener('DOMContentLoaded', () => {
-            renderStats();
-            renderDayNav();
-            renderSchedule();
-            updateTimerDisplay();
-            lucide.createIcons();
-        });
+        renderStats(); renderDayNav(); renderSchedule(); syncTimer();
     </script>
 </body>
 </html>
-
